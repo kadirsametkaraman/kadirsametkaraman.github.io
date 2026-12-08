@@ -1,7 +1,6 @@
 /*
   PORTFOLYO İÇERİĞİ
-  Metin ve bağlantıları bu dosyadan güncelleyebilirsin.
-  Projeler başlangıçta boş bırakıldı; yayın öncesinde gerçek işler eklenecek.
+  Projeleri, e-posta adresini ve sosyal bağlantıları buradan güncelleyebilirsin.
 */
 window.PORTFOLIO = {
   email: "",
@@ -10,7 +9,6 @@ window.PORTFOLIO = {
     // { label: "LinkedIn", url: "https://linkedin.com/in/kullaniciadi" },
   ],
   projects: [
-    // Örnek kayıt:
     // {
     //   number: "01",
     //   category: "TİYATRO / OYUN YAZARLIĞI",

@@ -1,13 +1,15 @@
 (() => {
-  const data = window.PORTFOLIO || { email: "", socials: [], projects: [] };
+  'use strict';
+
+  const data = window.PORTFOLIO || { email: '', socials: [], projects: [] };
   const workList = document.getElementById('work-list');
   const contactAction = document.getElementById('contact-action');
   const socialLinks = document.getElementById('social-links');
   const year = document.getElementById('year');
 
-  year.textContent = String(new Date().getFullYear());
+  if (year) year.textContent = String(new Date().getFullYear());
 
-  if (Array.isArray(data.projects) && data.projects.length) {
+  if (workList && Array.isArray(data.projects) && data.projects.length) {
     workList.innerHTML = data.projects.map((project, index) => {
       const number = escapeHTML(project.number || String(index + 1).padStart(2, '0'));
       const category = escapeHTML(project.category || 'PROJE');
@@ -23,11 +25,11 @@
   }
 
   const email = typeof data.email === 'string' ? data.email.trim() : '';
-  if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (contactAction && email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     contactAction.innerHTML = `<a class="contact-link" href="mailto:${escapeAttribute(email)}">${escapeHTML(email)} <span aria-hidden="true">↗</span></a>`;
   }
 
-  if (Array.isArray(data.socials)) {
+  if (socialLinks && Array.isArray(data.socials)) {
     socialLinks.innerHTML = data.socials.map(item => {
       const url = safeURL(item.url);
       if (!url || !item.label) return '';
@@ -37,17 +39,31 @@
 
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.getElementById('site-nav');
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    nav.classList.toggle('is-open', !open);
-  });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    toggle.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('is-open');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      nav.classList.toggle('is-open', !open);
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('is-open');
+    }));
+  }
+
+  const practiceButtons = [...document.querySelectorAll('.practice-tag')];
+  const practiceNote = document.getElementById('practice-note');
+  practiceButtons.forEach(button => button.addEventListener('click', () => {
+    practiceButtons.forEach(item => {
+      item.classList.remove('is-active');
+      item.setAttribute('aria-expanded', 'false');
+    });
+    button.classList.add('is-active');
+    button.setAttribute('aria-expanded', 'true');
+    if (practiceNote) practiceNote.textContent = button.dataset.note || '';
   }));
 
-  const revealTargets = document.querySelectorAll('.section-heading, .work-placeholder, .work-item, .about-layout, .contact-layout');
+  const revealTargets = document.querySelectorAll('.section-head, .work-placeholder, .work-item, .about-layout, .contact-layout');
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
